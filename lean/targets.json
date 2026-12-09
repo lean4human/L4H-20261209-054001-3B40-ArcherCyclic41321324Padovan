@@ -9,5 +9,37 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-054001-3B40-ArcherCyclic41321324Padovan",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A_n^\\circ(4132;1324)$ be the set of single $n$-cycles on $\\{1,\\ldots,n\\}$ whose one-line form avoids $4132$ and whose cycle word avoids $1324$ in every cyclic rotation. Let $P_m$ be the Padovan sequence in the indexing of OEIS A000931. Prove that for every integer $n\\ge 1$,\n\n$$\\left|A_n^\\circ(4132;1324)\\right|=P_{3n}.$$",
+          "title": "Archer et al.’s Padovan conjecture for 4132-avoiding cyclic permutations with circular 1324 avoidance",
+          "value": "The formula gives the exact count for every positive size and identifies the enumeration with every third Padovan term, beginning with $P_3=1$."
+        },
+        "zh": {
+          "statement": "设 $A_n^\\circ(4132;1324)$ 是 $\\{1,\\ldots,n\\}$ 上由单个 $n$-循环构成的排列集合，其中一行写法避让 $4132$，且循环写法的每一种循环旋转都避让 $1324$。设 $P_m$ 为按 OEIS A000931 编号的帕多万数列。证明对每个整数 $n\\ge 1$，\n\n$$\\left|A_n^\\circ(4132;1324)\\right|=P_{3n}.$$",
+          "title": "Archer 等人关于循环排列一行写法避让 4132、所有循环旋转避让 1324 的帕多万数猜想",
+          "value": "该公式给出每个正整数长度下的确切计数，并将计数列确定为帕多万数列中下标为 3 的正倍数的各项，从 $P_3=1$ 开始。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kassie Archer",
+          "Ethan Borsh",
+          "Jensen Bridges",
+          "Christina Graves",
+          "Millie Jeske"
+        ],
+        "locator": "arXiv:2408.15000v1, p. 15, §4, second paragraph, the third conjectured formula, “|A°(4132; 1324)| is the (3n)th Padovan number.” The cycle and avoidance conventions are in §1, pp. 1–2, and §3, p. 13.",
+        "path": "README.md",
+        "prior_credit": "Archer, Borsh, Bridges, Graves, and Jeske posed this exact enumeration conjecture in 2024. TrureTuring proved it in Lean for every positive n as D5.S3.Combinatorics.ArcherCyclicPadovan.result, at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "ccf6878af3d67ac2e5449e5d8001d932efe14198",
+        "sha256": "96c1cfc3540b675af8b0aa0813f62ea09d4f1ec2b2d41fb779c07835f5ce91aa"
+      },
+      "state": "preparing",
+      "target_digest": "3065ca5c5a940e36b53c73b0373f9dcff7dc98cc9cc74e8ad2e062a5679de606"
+    }
+  }
 }
