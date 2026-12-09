@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n=1 the list [1] and its orbit [1] satisfy both permutation tests. For n=2 the identity list [1,2] gives the repeated orbit [1,1] and fails the second test.",
+      "clause": "single-cycles",
+      "conclusion": "For a bijection on [n], the orbit of 1 visits all n labels in its first n entries exactly when the cycle containing 1 has length n. Each single n-cycle contributes one one-line list.",
+      "definitions": "A permutation of List.range' 1 n lists the values of a bijection once in input order. The cycle test checks whether the length-n orbit of 1 is a permutation of those same labels.",
+      "dependencies": "List.range' supplies the label list and List.Perm records equality up to order with multiplicities, so the labels occur exactly once.",
+      "hypotheses": "The permutation condition fixes p.length = n and puts each image in [n]. Every iterate of 1 stays in [n] and consequently uses an in-bounds list index.",
+      "nonvacuity": "The list [2,3,4,1] passes the orbit test and represents the cycle (1,2,3,4). Its one-line and circular patterns satisfy the two avoidance requirements.",
+      "quantifiers": "For each positive size n the predicate ranges over one-line lists p that are permutations of the n consecutive labels beginning at 1.",
+      "scope_and_credit": "Archer, Borsh, Bridges, Graves, and Jeske define this single-cycle domain and one-line representation in §1, p. 1 of arXiv:2408.15000v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A list shorter than four entries has no sublist of length four. At length four the only possible selected positions span the whole word.",
+      "clause": "classical-pattern-occurrence",
+      "conclusion": "Negating the existence of a rank substitution and its sublist is precisely the classical subsequence avoidance condition used for both words.",
+      "definitions": "For distinct values v₁<v₂<v₃<v₄, the selected 4132 word is v₄,v₁,v₃,v₂ and the selected 1324 word is v₁,v₃,v₂,v₄. Conversely, sorting any occurrence of either order type gives the required four rank values.",
+      "dependencies": "List.map executes the rank substitution, and List.Sublist selects positions in order with arbitrary gaps. Transitivity of the natural order preserves all strict rank comparisons.",
+      "hypotheses": "Both patterns list each rank from 1 through 4 exactly once. The strict adjacent inequalities imply strict order on all four ranks and the sublist ensures membership in the ambient word.",
+      "nonvacuity": "The values 5,1,4,2 in the word [5,1,3,4,2] form a 4132 occurrence using nonconsecutive positions. The first rank follows the largest at the selected second position.",
+      "quantifiers": "Each occurrence uses an increasing rank assignment on the four ranks 1 through 4, with the rank-transformed pattern selected as an ordered sublist of the given word.",
+      "scope_and_credit": "Section 1, p. 1, defines ordinary pattern avoidance using subsequences. The third formula in §4 fixes 4132 for the one-line word and 1324 for the circular word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1, List.range yields only 0 and the zeroth iterate is 1. At each positive n the final displayed entry is the (n−1)-st iterate.",
+      "clause": "standard-cycle-word",
+      "conclusion": "The constructed word begins at 1 and follows successive images under the permutation, yielding the exact C(π) from §1 when the orbit exhausts [n].",
+      "definitions": "Index x−1 fetches the image of the positive label x from the one-line list. Applying this map i times to 1 gives the i-th iterate required in the cycle word.",
+      "dependencies": "List.range yields ordered iteration indices, List.getD retrieves the image, and function iteration gives the successive powers. The default 0 is unreachable under the permutation condition.",
+      "hypotheses": "With n positive and p a permutation of [n], all iterated inputs are positive labels at most n, which puts their zero-based indices strictly below p.length.",
+      "nonvacuity": "The original paper’s one-line example 41532 produces 1,4,3,5,2 by evaluating the image map repeatedly from label 1.",
+      "quantifiers": "List.range p.length runs over the n exponents 0 through n−1. The word has one entry for each of these exponents in increasing order.",
+      "scope_and_credit": "The anchored cycle notation and the example 41532 are stated by the five authors in §1, p. 1, of the fixed preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Offset 0 checks the representative starting at 1. When n is less than four, every rotation is too short to contain either of the four-rank patterns.",
+      "clause": "two-avoidance-conditions",
+      "conclusion": "The membership conditions give precisely the two tests defining A°(4132;1324), with 4132 applied to the image list and 1324 applied at every starting point around the cycle.",
+      "definitions": "Rotation moves the cut in a cycle word. The sequence starting at each successive label of a single cycle is represented by the corresponding List.rotate offset.",
+      "dependencies": "Mathlib List.rotate performs cyclic rotation, and the strict bound n covers every representative as the orbit list has length n.",
+      "hypotheses": "For a valid one-line list, the orbit has length n with distinct labels. Every rotation offset below n supplies a cycle form and each cycle form comes from such an offset.",
+      "nonvacuity": "The cycle word [1,5,2,4,3] has no rooted 1324 occurrence, while its rotation by two contains the subsequence [2,4,3,5] of type 1324. The rotation requirement checks that occurrence.",
+      "quantifiers": "The bounded universal quantifier covers every rotation offset 0 through n−1, with 4132 avoidance tested on the single one-line representation.",
+      "scope_and_credit": "Section 1, p. 2, and §3, p. 13, define the circle superscript through all rotations. Section 4, p. 15, names this exact pair of patterns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first sampled terms are P(3)=1, P(6)=1, P(9)=2, and P(12)=5. The first three coincide with the numbers of single cycles at sizes below four.",
+      "clause": "padovan-indexing",
+      "conclusion": "The base cases and recurrence uniquely determine the entire sequence by induction, fixing the numeric meaning of the paper’s term at index 3n.",
+      "definitions": "The recurrence P(m+3)=P(m+1)+P(m), starting with 1,0,0 at indices 0,1,2, fixes the zero-based A000931 convention used in the manuscript.",
+      "dependencies": "Lean’s recursive natural-number definition uses the unit and zero base values and ordinary exact addition at each smaller index.",
+      "hypotheses": "Each recurrence input m and m+1 is strictly smaller than m+3, and all the values and indices lie in the natural numbers.",
+      "nonvacuity": "Direct evaluation gives P(15)=12 and P(18)=28. Enumeration with increasing subsequence indices for both patterns gives these same sizes-five and -six counts.",
+      "quantifiers": "The base terms cover natural indices 0, 1, and 2. The recurrence then defines the term at m+3 for every natural number m.",
+      "scope_and_credit": "The authors call the term the (3n)th Padovan number in §4. A000931 fixes the indexing explicitly, and the pinned TrureTuring definition uses the identical recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1,2,3 the count is (n−1)! because four positions are unavailable. The equality begins at n=1 with P(3)=1, matching the singleton cycle.",
+      "clause": "cardinality-equality",
+      "conclusion": "The equality identifies the exact count of A°(4132;1324) with P(3n), in the same direction and at the exact index stated in §4.",
+      "definitions": "The set on the left is a subset of the finitely many permutation lists of [n]. Its ncard equals its finite cardinality and counts one list per underlying permutation.",
+      "dependencies": "Mathlib Set.ncard measures the cardinality of this finite set. Finiteness follows from the containing set of all permutation lists of the n fixed labels.",
+      "hypotheses": "The explicit bound 1≤n is the only size hypothesis. The single-cycle and avoidance conditions specify which elements are counted inside the left-hand set.",
+      "nonvacuity": "At n=5 there are 12 accepted cycles under the two tests, while the distinct Tetranacci restriction with one-line pattern 4123 admits 8.",
+      "quantifiers": "The formula is required for every n≥1. The map from positive integers to positive natural numbers is a bijection and preserves the argument 3n.",
+      "scope_and_credit": "The third formula in §4 is attributed to the five preprint authors as a conjecture. The fixed Lean theorem ArcherCyclicPadovan.result proves the full formula as a later result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c41c629722344a3ef85b45f55bbd28d136b1a67007cda5ef14aee034696b9ce",
+  "repository": "lean4human/L4H-20261209-054001-3B40-ArcherCyclic41321324Padovan",
+  "reviewer_operation": "site-review-fMprkGoGwf7oEcPzWMecG4l-Btxb57gcNd9vcFSdsdw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed preprint’s §4, p. 15, second paragraph states exactly the 4132/1324 Padovan enumeration. In §1, pp. 1–2, a cyclic permutation is a single n-cycle, the one-line entries are the values on [n], and the standard cycle word starts at 1. Sections 1 and 3 define the superscript circle by avoidance in every cyclic rotation. The frozen proposition quantifies over all positive sizes, implements subsequence avoidance with the two patterns on their specified words, counts the finite set, and compares it with the Padovan term at index 3n in the A000931 indexing. Checking the smallest admissible sizes gives 1, 1, 2 at indices 3, 6, 9. The five authors posed the conjecture in this version, while the fixed TrureTuring declaration supplies the subsequent full proof.",
+  "source_digest": "96c1cfc3540b675af8b0aa0813f62ea09d4f1ec2b2d41fb779c07835f5ce91aa",
+  "target_id": "proposition"
+}

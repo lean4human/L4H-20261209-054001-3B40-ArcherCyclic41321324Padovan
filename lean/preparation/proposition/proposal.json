@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A_n^\\circ(4132;1324)$ be the set of single $n$-cycles on $\\{1,\\ldots,n\\}$",
+      "id": "single-cycles",
+      "lean_fragment": "p.Perm (List.range' 1 n) ∧\n    (ArcherPadovan.cycleWord p).Perm (List.range' 1 p.length)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word avoids a pattern if no subsequence has the same relative order as that pattern.",
+      "id": "classical-pattern-occurrence",
+      "lean_fragment": "def ArcherPadovan.contains (pattern word : List ℕ) : Prop :=\n  ∃ values : ℕ → ℕ,\n    (∀ i, 1 ≤ i → i < pattern.length → values i < values (i + 1)) ∧\n    (∀ i, 1 ≤ i → i ≤ pattern.length → values i ∈ word) ∧\n    (pattern.map values).Sublist word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$C(\\pi)=(1,\\pi(1),\\ldots,\\pi^{n-1}(1))$.",
+      "id": "standard-cycle-word",
+      "lean_fragment": "def ArcherPadovan.cycleWord (p : List ℕ) : List ℕ :=\n  (List.range p.length).map fun i => (fun x => p.getD (x - 1) 0)^[i] 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_n^\\circ(4132;1324)$ be the set of single $n$-cycles on $\\{1,\\ldots,n\\}$ whose one-line form avoids $4132$ and whose cycle word avoids $1324$ in every cyclic rotation.",
+      "id": "two-avoidance-conditions",
+      "lean_fragment": "¬ ArcherPadovan.contains [4, 1, 3, 2] p ∧\n    ∀ r < n, ¬ ArcherPadovan.contains [1, 3, 2, 4] ((ArcherPadovan.cycleWord p).rotate r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Padovan sequence is indexed by $P_0=1$, $P_1=P_2=0$, and $P_{m+3}=P_{m+1}+P_m$ for $m\\ge 0$.",
+      "id": "padovan-indexing",
+      "lean_fragment": "def ArcherPadovan.padovan : ℕ → ℕ\n  | 0 => 1\n  | 1 => 0\n  | 2 => 0\n  | k + 3 => ArcherPadovan.padovan (k + 1) + ArcherPadovan.padovan k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 1$,\n\n$$\\left|A_n^\\circ(4132;1324)\\right|=P_{3n}.$$",
+      "id": "cardinality-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → (ArcherPadovan.avoiders n).ncard = ArcherPadovan.padovan (3 * n)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ccf6878af3d67ac2e5449e5d8001d932efe14198",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target represents the one-line permutations as lists, detects a single cycle from the orbit of 1, tests 1324 avoidance at every rotation, and gives the exact finite cardinality at index 3n of the zero-based Padovan sequence.",
+      "credit": "Kassie Archer, Ethan Borsh, Jensen Bridges, Christina Graves, and Millie Jeske posed this conjecture in arXiv:2408.15000v1, §4, p. 15, on 27 August 2024. TrureTuring subsequently proved the universal equality in Lean as D5.S3.Combinatorics.ArcherCyclicPadovan.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "The authors observed a Padovan subsequence in the counts of cyclic permutations subject to two different pattern restrictions. The conjecture asks for this count at every positive size.",
+      "statement": "Let $A_n^\\circ(4132;1324)$ be the set of single $n$-cycles on $\\{1,\\ldots,n\\}$ whose one-line form avoids $4132$ and whose cycle word avoids $1324$ in every cyclic rotation. Let $P_m$ be the Padovan sequence in the indexing of OEIS A000931. Prove that for every integer $n\\ge 1$,\n\n$$\\left|A_n^\\circ(4132;1324)\\right|=P_{3n}.$$",
+      "title": "Archer et al.’s Padovan conjecture for 4132-avoiding cyclic permutations with circular 1324 avoidance"
+    },
+    "zh": {
+      "contribution": "Lean 用列表表示一行写法，通过 1 的轨道识别单个循环，逐一检验循环词的每种旋转对 1324 的避免条件，并用从零编号的帕多万数列第 3n 项给出有限集合的精确基数。",
+      "credit": "Kassie Archer、Ethan Borsh、Jensen Bridges、Christina Graves 与 Millie Jeske 于 2024 年 8 月 27 日在 arXiv:2408.15000v1 第 4 节第 15 页提出猜想。TrureTuring 随后在固定提交 837f9c718ae0607cf45876459311ba4677717d22 的 Lean 声明 D5.S3.Combinatorics.ArcherCyclicPadovan.result 中证明了完整等式。",
+      "motivation": "作者在同时受两种模式限制的循环排列计数中观察到了帕多万数列的子序列。猜想要求给出每个正整数长度的确切计数。",
+      "statement": "设 $A_n^\\circ(4132;1324)$ 是 $\\{1,\\ldots,n\\}$ 上由单个 $n$-循环构成的排列集合，其中一行写法避让 $4132$，且循环写法的每一种循环旋转都避让 $1324$。设 $P_m$ 为按 OEIS A000931 编号的帕多万数列。证明对每个整数 $n\\ge 1$，\n\n$$\\left|A_n^\\circ(4132;1324)\\right|=P_{3n}.$$",
+      "title": "Archer 等人关于循环排列一行写法避让 4132、所有循环旋转避让 1324 的帕多万数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-054001-3B40-ArcherCyclic41321324Padovan",
+  "review_scope": {
+    "boundary_cases": "At n=1, n=2, and n=3 both length-four restrictions hold vacuously and the counts of single cycles are 1, 1, and 2, respectively. These agree with the recurrence at indices 3, 6, and 9.",
+    "correspondence": {
+      "conclusion": "For every positive n the finite number of qualifying permutations equals P at index three times n.",
+      "correspondence": "A permutation list determines exactly one bijection of the labels. The orbit test is equivalent to that bijection being a single cycle. Strict rank replacement and List.Sublist implement ordinary pattern occurrence, and the offsets below n exhaust the paper’s rotations. The finite-set cardinality therefore counts one list for each cyclic permutation.",
+      "definitions": "A single n-cycle is listed in one-line notation and its canonical cycle word follows the iterates of 1. A pattern occurs when some subsequence has the prescribed relative order. The zero-based A000931 sequence fixes the Padovan indexing.",
+      "hypotheses": "The size n is any positive integer. The one-line list is a permutation of 1 through n, the orbit of 1 visits all n entries, the list avoids 4132, and all rotations of the orbit word avoid 1324.",
+      "reviewer": "site-review-fMprkGoGwf7oEcPzWMecG4l-Btxb57gcNd9vcFSdsdw",
+      "scope": "This is the full third equality in §4. The neighboring Tetranacci and Pell formulas use different one-line patterns, 4123 and 2431. The two decreasing-pattern questions use different pattern restrictions.",
+      "source_statement": "The third formula of the second paragraph in §4, p. 15, of arXiv:2408.15000v1 gives the (3n)th Padovan number for the count of A°(4132; 1324). Section 1, pp. 1–2, and §3, p. 13, fix the notation."
+    },
+    "dependencies": "Mathlib supplies list ranges, indexing, sublists, rotation, function iteration, and finite-set cardinality. The target defines the Padovan recurrence directly.",
+    "domains": "Sizes and list entries are natural numbers. The positive sizes correspond exactly to the positive integer sizes in the paper, with the labels running from 1 to n.",
+    "nonvacuity": "At size one the list [1] is the unique valid permutation. At size four the cycle word (1,3,2,4) is excluded by 1324 and (1,2,3,4) gives the permitted one-line list [2,3,4,1].",
+    "preparer": "site-publication-ccf6878af3d67ac2e5449e5d8001d932efe14198",
+    "reviewer": "site-review-fMprkGoGwf7oEcPzWMecG4l-Btxb57gcNd9vcFSdsdw",
+    "source_sha256": "96c1cfc3540b675af8b0aa0813f62ea09d4f1ec2b2d41fb779c07835f5ce91aa",
+    "target_digest": "3065ca5c5a940e36b53c73b0373f9dcff7dc98cc9cc74e8ad2e062a5679de606"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kassie Archer",
+      "Ethan Borsh",
+      "Jensen Bridges",
+      "Christina Graves",
+      "Millie Jeske"
+    ],
+    "locator": "arXiv:2408.15000v1, p. 15, §4, second paragraph, the third conjectured formula, “|A°(4132; 1324)| is the (3n)th Padovan number.” The cycle and avoidance conventions are in §1, pp. 1–2, and §3, p. 13.",
+    "path": "README.md",
+    "prior_credit": "Archer, Borsh, Bridges, Graves, and Jeske posed this exact enumeration conjecture in 2024. TrureTuring proved it in Lean for every positive n as D5.S3.Combinatorics.ArcherCyclicPadovan.result, at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "ccf6878af3d67ac2e5449e5d8001d932efe14198",
+    "sha256": "96c1cfc3540b675af8b0aa0813f62ea09d4f1ec2b2d41fb779c07835f5ce91aa"
+  },
+  "source_digest": "96c1cfc3540b675af8b0aa0813f62ea09d4f1ec2b2d41fb779c07835f5ce91aa",
+  "sources": {
+    "README.md": {
+      "sha256": "96c1cfc3540b675af8b0aa0813f62ea09d4f1ec2b2d41fb779c07835f5ce91aa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.GetD\nimport Mathlib.Data.List.Range\nimport Mathlib.Data.List.Rotate\nimport Mathlib.Data.Set.Card\nimport Mathlib.Logic.Function.Iterate\n\n/-- Replace each rank in the pattern by a value of that rank in a subsequence. -/\ndef ArcherPadovan.contains (pattern word : List ℕ) : Prop :=\n  ∃ values : ℕ → ℕ,\n    (∀ i, 1 ≤ i → i < pattern.length → values i < values (i + 1)) ∧\n    (∀ i, 1 ≤ i → i ≤ pattern.length → values i ∈ word) ∧\n    (pattern.map values).Sublist word\n\n/-- Read the orbit of `1` for the length of the one-line permutation. -/\ndef ArcherPadovan.cycleWord (p : List ℕ) : List ℕ :=\n  (List.range p.length).map fun i => (fun x => p.getD (x - 1) 0)^[i] 1\n\n/-- Single cycles avoiding 4132 in one-line form and 1324 in every rotation. -/\ndef ArcherPadovan.avoiders (n : ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧\n    (ArcherPadovan.cycleWord p).Perm (List.range' 1 p.length) ∧\n    ¬ ArcherPadovan.contains [4, 1, 3, 2] p ∧\n    ∀ r < n, ¬ ArcherPadovan.contains [1, 3, 2, 4] ((ArcherPadovan.cycleWord p).rotate r)}\n\n/-- The Padovan sequence in the zero-based indexing of OEIS A000931. -/\ndef ArcherPadovan.padovan : ℕ → ℕ\n  | 0 => 1\n  | 1 => 0\n  | 2 => 0\n  | k + 3 => ArcherPadovan.padovan (k + 1) + ArcherPadovan.padovan k\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → (ArcherPadovan.avoiders n).ncard = ArcherPadovan.padovan (3 * n)\n",
+    "state": "preparing",
+    "target_digest": "3065ca5c5a940e36b53c73b0373f9dcff7dc98cc9cc74e8ad2e062a5679de606"
+  },
+  "target_id": "proposition"
+}
