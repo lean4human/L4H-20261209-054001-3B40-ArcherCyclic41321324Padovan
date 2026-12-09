@@ -24,6 +24,30 @@
           "value": "该公式给出每个正整数长度下的确切计数，并将计数列确定为帕多万数列中下标为 3 的正倍数的各项，从 $P_3=1$ 开始。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=1, n=2, and n=3 both length-four restrictions hold vacuously and the counts of single cycles are 1, 1, and 2, respectively. These agree with the recurrence at indices 3, 6, and 9.",
+        "correspondence": {
+          "conclusion": "For every positive n the finite number of qualifying permutations equals P at index three times n.",
+          "correspondence": "A permutation list determines exactly one bijection of the labels. The orbit test is equivalent to that bijection being a single cycle. Strict rank replacement and List.Sublist implement ordinary pattern occurrence, and the offsets below n exhaust the paper’s rotations. The finite-set cardinality therefore counts one list for each cyclic permutation.",
+          "definitions": "A single n-cycle is listed in one-line notation and its canonical cycle word follows the iterates of 1. A pattern occurs when some subsequence has the prescribed relative order. The zero-based A000931 sequence fixes the Padovan indexing.",
+          "hypotheses": "The size n is any positive integer. The one-line list is a permutation of 1 through n, the orbit of 1 visits all n entries, the list avoids 4132, and all rotations of the orbit word avoid 1324.",
+          "reviewer": "site-review-fMprkGoGwf7oEcPzWMecG4l-Btxb57gcNd9vcFSdsdw",
+          "scope": "This is the full third equality in §4. The neighboring Tetranacci and Pell formulas use different one-line patterns, 4123 and 2431. The two decreasing-pattern questions use different pattern restrictions.",
+          "source_statement": "The third formula of the second paragraph in §4, p. 15, of arXiv:2408.15000v1 gives the (3n)th Padovan number for the count of A°(4132; 1324). Section 1, pp. 1–2, and §3, p. 13, fix the notation."
+        },
+        "dependencies": "Mathlib supplies list ranges, indexing, sublists, rotation, function iteration, and finite-set cardinality. The target defines the Padovan recurrence directly.",
+        "domains": "Sizes and list entries are natural numbers. The positive sizes correspond exactly to the positive integer sizes in the paper, with the labels running from 1 to n.",
+        "evidence": {
+          "audit_sha256": "34ea1f4284c4655672a30ac6d7e260c18e9aedb559280457852708f2c4df670d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c41c629722344a3ef85b45f55bbd28d136b1a67007cda5ef14aee034696b9ce"
+        },
+        "nonvacuity": "At size one the list [1] is the unique valid permutation. At size four the cycle word (1,3,2,4) is excluded by 1324 and (1,2,3,4) gives the permitted one-line list [2,3,4,1].",
+        "preparer": "site-publication-ccf6878af3d67ac2e5449e5d8001d932efe14198",
+        "reviewer": "site-review-fMprkGoGwf7oEcPzWMecG4l-Btxb57gcNd9vcFSdsdw",
+        "source_sha256": "96c1cfc3540b675af8b0aa0813f62ea09d4f1ec2b2d41fb779c07835f5ce91aa",
+        "target_digest": "3065ca5c5a940e36b53c73b0373f9dcff7dc98cc9cc74e8ad2e062a5679de606"
+      },
       "source": {
         "authors": [
           "Kassie Archer",
@@ -38,7 +62,7 @@
         "revision": "ccf6878af3d67ac2e5449e5d8001d932efe14198",
         "sha256": "96c1cfc3540b675af8b0aa0813f62ea09d4f1ec2b2d41fb779c07835f5ce91aa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3065ca5c5a940e36b53c73b0373f9dcff7dc98cc9cc74e8ad2e062a5679de606"
     }
   }
